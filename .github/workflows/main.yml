@@ -44,6 +44,12 @@ jobs:
           username: ${{ secrets.REMOTE_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: 22
-          source: ".pio/build/**/*.bin"
-          target: "/home/thanhcom/actiontest" # Đường dẫn trên server của bạn
-          strip_components: 2 # Để nó chỉ lấy file, không copy cả cụm thư mục .pio/build
+          # Trỏ thẳng đến file firmware.bin
+          source: ".pio/build/**/firmware.bin"
+          # Thư mục đích chính xác của bạn
+          target: "/home/thanhcom/actiontest"
+          # Cực kỳ quan trọng: strip_components là 3 để loại bỏ .pio/build/esp32doit-devkit-v1/
+          strip_components: 3
+          # overwrite: true giúp ghi đè lên file cũ mỗi khi có code mới
+          overwrite: true
+          debug: true
