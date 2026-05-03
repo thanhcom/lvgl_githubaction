@@ -36,3 +36,14 @@ jobs:
 
       - name: Run PlatformIO Build
         run: pio run
+
+      - name: Deploy Firmware to Private Server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.REMOTE_HOST }}
+          username: ${{ secrets.REMOTE_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 22
+          source: ".pio/build/**/*.bin"
+          target: "/home/thanhcom/actiontest" # Đường dẫn trên server của bạn
+          strip_components: 2 # Để nó chỉ lấy file, không copy cả cụm thư mục .pio/build
