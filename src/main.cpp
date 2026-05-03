@@ -58,17 +58,21 @@ static uint32_t my_tick(void) {
 }
 
 // ================= ESP-NOW =================
-void onSent(const wifi_tx_info_t *info, esp_now_send_status_t status)
-{
-    Serial.print("Send to: ");
+// Thay đổi dòng này:
+// void onSent(const wifi_tx_info_t *info, esp_now_send_status_t status)
 
+// Thành dòng này:
+void onSent(const uint8_t *mac_addr, esp_now_send_status_t status) {
+    Serial.print("\r\nLast Packet Send Status:\t");
+    Serial.println(status == ESP_NOW_SEND_SUCCESS ? "Delivery Success" : "Delivery Fail");
+    
+    // Nếu bạn muốn in địa chỉ MAC đã gửi tới:
+    Serial.print("Sent to: ");
     for (int i = 0; i < 6; i++) {
-        Serial.printf("%02X", info->des_addr[i]);
+        Serial.printf("%02X", mac_addr[i]);
         if (i < 5) Serial.print(":");
     }
-
-    Serial.print(" -> ");
-    Serial.println(status == ESP_NOW_SEND_SUCCESS ? "OK" : "FAIL");
+    Serial.println();
 }
 
 void init_espnow() {
